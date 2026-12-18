@@ -1,5 +1,7 @@
 # Divisorial gonality and scramble number of two-subset Kneser graphs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25393322.svg)](https://doi.org/10.5281/zenodo.25393322) · **Zenodo (PDF + archive):** [10.5281/zenodo.25393322](https://zenodo.org/records/25393322) (Concept DOI: [10.5281/zenodo.25393321](https://doi.org/10.5281/zenodo.25393321)) · **Writeup:** [kevencrick.com/p/kneser-gonality-lean4/](https://kevencrick.com/p/kneser-gonality-lean4/)
+
 **Keven Crick** · [ORCID 0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205)
 Lean 4.37.0 · core library only (`Init`) · Apache-2.0
 
