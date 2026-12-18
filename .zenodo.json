@@ -1,0 +1,24 @@
+{
+  "title": "Divisorial Gonality and Scramble Number of Two-Subset Kneser Graphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. Pure-core Lean 4.37.0 formalization (Init only, zero Mathlib, zero sorry, zero native_decide; 10 modules, 1,285 lines, 107 theorems) proving that the scramble number and divisorial gonality of the two-subset Kneser graph KG(n,2) agree for every n >= 5: both equal 4 at n = 5 and (n-1)(n-2)/2 for n >= 6 (giving 10 at n = 6 and 15 at n = 7). The uniform edge scramble is optimal, with hitting number (n-1)(n-2)/2 and minimum egg-cut 2*C(n-2,2) - 2, and the Petersen case uses the explicit divisor 2[01]+2[23] with checked firing vectors. The library also re-proves sn <= dgon (Harp, Jackson, Jensen, and Speeter, doi:10.1016/j.dam.2021.11.003) for finite simple graphs and proves attainment of both extrema (gon_min, sn_max). Every value formalized here is stated in, or follows from, Ballinas, Caine, Hopkins, and Rivera Laboy (arXiv:2609.00258v3: Section 3 gives n = 5, Theorem 1.1 gives n >= 8, Section 5.1 discusses the edge-scramble cut test) together with Balbuena and Marcote (doi:10.1016/j.amc.2018.09.072, giving the k = 2 cut bound behind n = 6 and n = 7); the contribution is the machine-checked proof, including an integer incidence-count proof of the exact egg-cut value (not stated in arXiv:2609.00258; priority unassessed). Only k = 2 is formalized. Verified identically on x86_64 and aarch64 (lake build 0 warnings, leanchecker --fresh exit 0, 107/107 standard axioms {propext, Classical.choice, Quot.sound}, 11/11 elaborated statement types matching Challenge) with 14/14 false-statement kills + 3 probes, 14/14 false-definition kills (plus 1 expected unused-default control), and 19/19 automated mutation kills (0 untriaged falsifying alarms). No prior Lean 4 formalization of the scramble number or divisorial gonality of Kneser graphs was found in dated searches of GitHub and Palomar (December 18, 2026); absence of a hit does not establish global priority.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "Kneser graphs",
+    "divisorial gonality",
+    "scramble number",
+    "chip-firing",
+    "Petersen graph",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

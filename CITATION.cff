@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or Lean 4 formalization, please cite it as below, and cite Ballinas et al. (arXiv:2609.00258), Harp et al. (2022), and Balbuena and Marcote (2019)."
+type: software
+title: "Divisorial Gonality and Scramble Number of Two-Subset Kneser Graphs"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "Kneser graphs"
+  - "divisorial gonality"
+  - "scramble number"
+  - "chip-firing"
+  - "Petersen graph"
+  - "Lean 4"
+  - "formal verification"
+references:
+  - type: article
+    title: "On the gonality of Kneser graphs"
+    authors:
+      - family-names: "Ballinas"
+        given-names: "Luis A."
+      - family-names: "Caine"
+        given-names: "Willoughby"
+      - family-names: "Hopkins"
+        given-names: "D. Blake"
+      - family-names: "Rivera Laboy"
+        given-names: "Doel"
+    identifiers:
+      - type: other
+        value: "arXiv:2609.00258"
+    year: 2026
+  - type: article
+    title: "A new lower bound on graph gonality"
+    authors:
+      - family-names: "Harp"
+        given-names: "Michael"
+      - family-names: "Jackson"
+        given-names: "Elijah"
+      - family-names: "Jensen"
+        given-names: "David"
+      - family-names: "Speeter"
+        given-names: "Noah"
+    doi: "10.1016/j.dam.2021.11.003"
+    year: 2022
+  - type: article
+    title: "The p-restricted edge-connectivity of Kneser graphs"
+    authors:
+      - family-names: "Balbuena"
+        given-names: "C."
+      - family-names: "Marcote"
+        given-names: "X."
+    doi: "10.1016/j.amc.2018.09.072"
+    year: 2019

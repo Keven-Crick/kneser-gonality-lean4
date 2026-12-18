@@ -1,0 +1,156 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.78in,top=0.76in,bottom=0.78in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Divisorial Gonality and Scramble Number of Two-Subset Kneser Graphs},
+  pdfauthor={Keven Crick},
+  pdfsubject={Kneser Graphs, Divisorial Gonality, Scramble Number, Chip-Firing, Petersen Graph, Lean 4}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8.5pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1.5pt minus 1pt}{2.5pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=4.5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Divisorial Gonality and Scramble Number of Two-Subset Kneser Graphs}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries\color{NavyAccent} Divisorial Gonality and Scramble Number of\\[3pt]
+  Two-Subset Kneser Graphs}\\[9pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{3pt}
+
+\begin{abstract}
+\noindent
+Let $KG(n, 2)$ denote the Kneser graph on the $2$-element subsets of $\{0, \dots, n-1\}$, with two subsets adjacent iff they are disjoint. This paper presents a self-contained pure-core \texttt{Lean~4.37.0} formalization (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}; $10$ modules, $1{,}285$ lines, $107$ theorems) proving that the scramble number $\operatorname{sn}$ and Baker--Norine divisorial gonality $\operatorname{dgon}$ of $KG(n, 2)$ coincide for every $n \ge 5$: both equal $4$ at $n = 5$ (the Petersen graph) and $\binom{n-1}{2}$ for every $n \ge 6$ (in particular $10$ at $n = 6$ and $15$ at $n = 7$). The uniform edge scramble is optimal for all $n \ge 5$, with hitting number $\binom{n-1}{2}$ and minimum egg-cut $2\binom{n-2}{2} - 2$; the Petersen case is certified by the explicit degree-$4$ divisor $2[01] + 2[23]$ with checked firing vectors. The library re-proves the general inequality $\operatorname{sn}(G) \le \operatorname{dgon}(G)$ of Harp, Jackson, Jensen, and Speeter for finite simple graphs and proves attainment of both extrema before using them. \textbf{Every value formalized here is stated in, or follows from, Ballinas, Caine, Hopkins, and Rivera Laboy (\texttt{arXiv:2609.00258v3}) together with Balbuena and Marcote (\texttt{2019}); the contribution is the machine-checked proof, including an integer incidence-count proof of the exact egg-cut minimum (not stated in \texttt{arXiv:2609.00258}; priority unassessed).} All $107$ theorems pass \texttt{lake build} ($0$ warnings) and \texttt{leanchecker -{}-fresh} identically on \texttt{x86\_64} and \texttt{aarch64} using strictly standard axioms, with $14/14$ false-statement, $14/14$ false-definition, and $19/19$ automated mutation kills ($0$ untriaged falsifying alarms).
+\end{abstract}
+
+\begin{scopebox}{Prior-Work Attribution, Scope, and Search Scope}
+\small
+\textbf{Prior Work:} Divisorial gonality~\cite{baker2007rr} of Kneser graphs is studied by Ballinas, Caine, Hopkins, and Rivera Laboy~\cite{ballinas2026kneser}: \S3 already establishes $\operatorname{sn}(KG(5,2)) = \operatorname{dgon}(KG(5,2)) = 4$, Theorem~1.1 covers $k = 2$ for $n \ge 8$, and \S5.1 discusses the $k = 2$ edge-scramble cut test citing the restricted-connectivity theorem of Balbuena and Marcote~\cite{balbuena2019kneser}, which together imply the cut bound behind $n = 6$ and $n = 7$. The inequality $\operatorname{sn}(G) \le \operatorname{dgon}(G)$ is due to Harp, Jackson, Jensen, and Speeter~\cite{harp2022scramble} and is re-proved here in Lean for finite simple graphs. \\
+\textbf{Contribution \& Scope:} Only $k = 2$ is formalized (a written, unformalized note on general $k$ exists and is excluded from this archive). The contribution is the unified all-$n \ge 5$ machine-checked Lean proof, the explicit Petersen firing certificate, and an integer incidence-count proof of the exact egg-cut value (\textbf{not stated in \texttt{arXiv:2609.00258}; priority unassessed}). \textbf{Search Scope:} No prior Lean~4 formalization of the scramble number or divisorial gonality of Kneser graphs was found in dated searches of GitHub and Palomar (December~18, 2026); absence of a hit does not establish global priority.
+\end{scopebox}
+
+\section{Formalized Definitions and Main Theorems}
+\label{sec:main}
+
+In \nolinkurl{KneserGonality/Basic.lean}, a finite simple graph \texttt{Graph V} consists of a complete duplicate-free vertex list and a symmetric, loopless Boolean adjacency relation. A divisor is an integer-valued function on vertices; firing an integer vector $f$ sends $D \mapsto D - Lf$, where $(Lf)(x) = \sum_{y \sim x} (f(x) - f(y))$. Following Baker--Norine~\cite{baker2007rr}, \texttt{RankOne G D} asserts that for every vertex $x$ there exists $f$ such that $D - Lf$ is effective and strictly positive at $x$, and \texttt{dgon} is the minimum degree of an effective rank-at-least-one divisor. An \emph{egg} is a nonempty vertex subset inducing a connected subgraph, a \emph{scramble} is a finite list of eggs, and its \emph{order} is the minimum of its hitting number and egg-cut number (edges between $A$ and $A^c$ when both contain a whole egg); \texttt{sn} is the maximum scramble order. Attainment of both extrema is proved upfront (\texttt{gon\_min}, \texttt{sn\_max}).
+
+\begin{theorem}[All-$n \ge 5$ Kneser Formula and Edge-Scramble Optimality, \texttt{KneserGonality/Solution.lean}]
+\label{thm:all}
+For every integer $n \ge 5$, the declarations \texttt{all\_k2} (with specializations \texttt{petersen}, \texttt{six}, \texttt{seven}, \texttt{from\_six}) and \texttt{uniform\_exact} certify:
+\begin{equation*}
+  \operatorname{sn}(KG(n, 2)) \;=\; \operatorname{dgon}(KG(n, 2)) \;=\;
+  \begin{cases}
+    4, & n = 5,\\
+    \binom{n-1}{2}, & n \ge 6,
+  \end{cases}
+\end{equation*}
+attained by the uniform edge scramble, whose hitting number equals $\binom{n-1}{2}$ and whose minimum egg-cut equals $2\binom{n-2}{2} - 2$ (yielding $4$ at $n=5$, $10$ at $n=6$, and $15$ at $n=7$). The result fails for $n \in \{3, 4\}$.
+\end{theorem}
+
+\subsection*{Supporting Formalized Components}
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt,topsep=2.5pt]
+  \item \textbf{General Scramble Inequality (\texttt{Scramble.lean}):} \texttt{sn\_le\_dgon} re-proves $\operatorname{sn}(G) \le \operatorname{dgon}(G)$~\cite{harp2022scramble} for arbitrary finite simple graphs, instantiated via \texttt{rank\_lower} in \texttt{Solution.lean}.
+  \item \textbf{Integer Incidence-Count Cut Proof (\texttt{Cuts.lean}, \texttt{Incidence.lean}):} \texttt{cut\_identity} and \texttt{cut\_cs} establish the exact minimum egg-cut $2\binom{n-2}{2} - 2$ via an integer vertex-incidence identity and discrete Cauchy--Schwarz inequality (proof route not stated in~\cite{ballinas2026kneser}; priority unassessed).
+  \item \textbf{Explicit Petersen Certificate (\texttt{Winning.lean}):} \texttt{petersen\_divisor} certifies that $D = 2[01] + 2[23]$ has degree~$4$ and rank at least~$1$ on $KG(5,2)$ via explicit firing vectors, while for $n \ge 6$ placing one chip on every vertex outside a fixed star gives degree $\binom{n-1}{2}$.
+\end{itemize}
+
+\section{Dual-ISA Verification and Anti-Vacuity Audit}
+\label{sec:verify}
+
+All $10$ unmodified modules in \nolinkurl{KneserGonality/} ($1{,}285$ lines, $107$ theorems) were verified under official \texttt{Lean~4.37.0}~\cite{moura2021lean4} (commit \texttt{8ace68f1\ldots}) on both \texttt{x86\_64} and \texttt{aarch64} (Table~\ref{tab:verify}). Running \texttt{python3 -IB repro/verify\_all.py} verifies exact SHA-256 digests of all $10$ Lean files, static token hygiene, and $3/3$ mandatory failing negative controls; passing \texttt{-{}-lake <path>} executes live \texttt{lake build} and \texttt{leanchecker -{}-fresh}.
+
+\begin{table}[htbp]
+\centering
+\caption{Dual-ISA \texttt{Lean~4.37.0} kernel verification and specification-mutation audit for \texttt{KneserGonality} ($0$ untriaged falsifying alarms).}
+\label{tab:verify}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+\textbf{Verification Layer} & \textbf{Scope} & \textbf{Result} & \textbf{Details} \\
+\midrule
+\texttt{lake build} + \texttt{leanchecker} & $10$ mods, $1{,}285$\,L & \texttt{PASS} ($0$/$0$) & Identical on \texttt{x86\_64} \& \texttt{aarch64}; $107/107$ std.\ axioms only \\
+\rowcolor{RowShade}
+Elaborated statement match & $11$ main thms & Exact match & Identical \texttt{pp.all} types to independent statement file on both ISAs \\
+False statement variants & $14$ + $3$ probes & $14/14$ + $3$ killed & Wrong values at $n=5,6,7$, $n \ge 4$, off-by-one cut/hitting; $3$ probes show proofs use $5 \le n$ / $2 \le n$ even where logically slack (harmless) \\
+\rowcolor{RowShade}
+Altered definition variants & $14$ + $1$ control & $14/14$ killed & Empty/disconnected eggs, non-effective rank, one-sided cuts; unused-default control survives as expected \\
+Automated mutation sweep & $19$ mutants & $19/19$ killed & Targeted automated sweep across \texttt{Solution.lean} \& \texttt{Scramble.lean} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+We have formalized and dual-ISA kernel-verified in pure-core \texttt{Lean~4.37.0} (\texttt{Init} only) that $\operatorname{sn}(KG(n, 2)) = \operatorname{dgon}(KG(n, 2))$ equals $4$ for $n = 5$ and $\binom{n-1}{2}$ for every $n \ge 6$, re-proving $\operatorname{sn} \le \operatorname{dgon}$ for finite simple graphs and providing a self-contained integer incidence proof of the exact edge-scramble egg-cut bound.
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

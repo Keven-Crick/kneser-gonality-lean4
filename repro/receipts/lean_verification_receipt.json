@@ -1,0 +1,90 @@
+{
+  "schema": "kneser_gonality.lean_verification_receipt.v1",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "lean_version": "4.37.0",
+  "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_tokens_in_code": [],
+  "nonstandard_axioms": [],
+  "main_theorems_compared": 11,
+  "total_modules": 10,
+  "total_lines": 1285,
+  "total_theorems_audited": 107,
+  "pp_all_statement_digest": "b6d01b79dec47a0598adc2f48a65ca06dfa6b26e08aeadeefa9842a96a11ff01",
+  "modules": [
+    {
+      "path": "KneserGonality/Arithmetic.lean",
+      "sha256": "1035481f2150a8e4eff5c650c633300a948a0b0789b393e66d6fa9bdd934da23"
+    },
+    {
+      "path": "KneserGonality/Basic.lean",
+      "sha256": "c68824d545fb66b05f48038a92c011d9bd9c6a25cd98fb689c8cb419387f8971"
+    },
+    {
+      "path": "KneserGonality/Cover.lean",
+      "sha256": "2b97c4c59f5a3a819e325696b4cf2bec7aa87834d05b7fa3e98fef875de99a5e"
+    },
+    {
+      "path": "KneserGonality/Cuts.lean",
+      "sha256": "5a59fba3a6a82ff12cf4793d0fb254e9abe0e32c566a72f2126863e41f046cbb"
+    },
+    {
+      "path": "KneserGonality/Firing.lean",
+      "sha256": "10ce44b0c495b223e418a47954730c72a3752e976be3a13adc1587f1a6b357a7"
+    },
+    {
+      "path": "KneserGonality/Incidence.lean",
+      "sha256": "a2331e48abd256d393daec8cb153e17ac64d574cbbedcf4826c80c0589121e8e"
+    },
+    {
+      "path": "KneserGonality/Scramble.lean",
+      "sha256": "791891a4c82f574c9dada1708136f087dc1de5e7379afecb6434ab0b26fdacd4"
+    },
+    {
+      "path": "KneserGonality/Solution.lean",
+      "sha256": "89929aba0de8a8b755be1fa619f4ef2169e18517b2a0e7190a280f817d19caa3"
+    },
+    {
+      "path": "KneserGonality/Sum.lean",
+      "sha256": "9e3f68a9bc5ad677870e7f9c0c37472210652671bb1e7142887016bf20be2990"
+    },
+    {
+      "path": "KneserGonality/Winning.lean",
+      "sha256": "2aabfa0327b59eab913c00f7a26d519da800c92fc8171275c89b533311d97903"
+    }
+  ],
+  "architecture_confirmations": [
+    {
+      "arch": "x86_64-unknown-linux-gnu",
+      "lake_build_exit": 0,
+      "leanchecker_fresh_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "verdict": "PASS"
+    },
+    {
+      "arch": "aarch64-unknown-linux-gnu",
+      "lake_build_exit": 0,
+      "leanchecker_fresh_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "verdict": "PASS"
+    }
+  ],
+  "anti_vacuity_audit": {
+    "false_statement_variants_killed": 14,
+    "false_statement_variants_total": 14,
+    "probes_killed": 3,
+    "definition_variants_killed": 14,
+    "definition_variants_total": 14,
+    "expected_unused_default_control_survived": 1,
+    "automated_mutants_killed": 19,
+    "automated_mutants_total": 19,
+    "untriaged_falsifying_alarms": 0
+  }
+}

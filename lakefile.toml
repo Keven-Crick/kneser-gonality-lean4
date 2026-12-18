@@ -1,0 +1,7 @@
+name = "KneserGonality"
+version = "1.0.0"
+defaultTargets = ["KneserGonality"]
+
+[[lean_lib]]
+name = "KneserGonality"
+globs = ["KneserGonality.+"]

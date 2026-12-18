@@ -1,0 +1,30 @@
+\begin{thebibliography}{1}
+
+\bibitem{baker2007rr}
+Matthew Baker and Serguei Norine.
+\newblock Riemann--{Roch} and {Abel--Jacobi} theory on a finite graph.
+\newblock {\em Advances in Mathematics}, 215(2):766--788, 2007.
+
+\bibitem{balbuena2019kneser}
+C.~Balbuena and X.~Marcote.
+\newblock The $p$-restricted edge-connectivity of {Kneser} graphs.
+\newblock {\em Applied Mathematics and Computation}, 343:258--267, 2019.
+
+\bibitem{ballinas2026kneser}
+Luis~A. Ballinas, Willoughby Caine, D.~Blake Hopkins, and Doel Rivera~Laboy.
+\newblock On the gonality of {Kneser} graphs.
+\newblock arXiv:2609.00258v3, \url{https://arxiv.org/abs/2609.00258}, August
+  2026.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635. Springer, 2021.
+
+\bibitem{harp2022scramble}
+Michael Harp, Elijah Jackson, David Jensen, and Noah Speeter.
+\newblock A new lower bound on graph gonality.
+\newblock {\em Discrete Applied Mathematics}, 309:172--179, 2022.
+
+\end{thebibliography}
